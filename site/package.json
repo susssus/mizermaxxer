@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/vercel": "^11.0.10",
+    "@astrojs/vercel": "^11.0.22",
     "@fontsource/cormorant-garamond": "^5.2.11",
     "@vercel/analytics": "^2.0.1",
     "3d-force-graph": "^1.80.0",
-    "astro": "7.4.2",
+    "astro": "^7.4.14",
     "botid": "^1.5.11",
     "three": "^0.185.1"
   },
@@ -25,7 +25,8 @@
     "@vercel/cli-config": {
       "zod": "4.6.7"
     },
-    "glob": "14.0.2",
-    "minimatch": "11.0.1"
+    "glob": "14.0.7",
+    "minimatch": "11.0.10",
+    "tar": "8.1.3"
   }
 }
