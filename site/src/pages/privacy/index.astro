@@ -2,12 +2,21 @@
 import Base from "../../layouts/Base.astro";
 import { SITE_NAME, SITE_URL } from "../../lib/seo";
 
-const lastUpdated = "2026-07-07";
+const cloudflare = import.meta.env.PUBLIC_CLOUDFLARE_BUILD;
+const lastUpdated = cloudflare ? "2026-12-06" : "2026-07-07";
+const host = cloudflare ? "Cloudflare" : "Vercel";
+const analyticsName = cloudflare ? "Cloudflare Web Analytics" : "Vercel Web Analytics";
+const analyticsUrl = cloudflare
+  ? "https://developers.cloudflare.com/web-analytics/"
+  : "https://vercel.com/docs/analytics";
+const privacyUrl = cloudflare
+  ? "https://www.cloudflare.com/privacypolicy/"
+  : "https://vercel.com/legal/privacy-policy";
 ---
 
 <Base
   title="Privacy Policy"
-  description="Privacy policy for the Malice Mizer Research Archive — cookieless Vercel Web Analytics, no advertising, no identifiable user tracking."
+  description={`Privacy policy for the Malice Mizer Research Archive. We use ${analyticsName} for aggregate traffic measurement.`}
   noindex
 >
   <section class="card privacy-intro">
@@ -23,7 +32,7 @@ const lastUpdated = "2026-07-07";
     <h2>Summary</h2>
     <ul>
       <li>We do not set cookies.</li>
-      <li>We use Vercel Web Analytics for aggregate page-view counts — not advertising or cross-site tracking.</li>
+      <li>We use {analyticsName} for aggregate page-view counts.</li>
       <li>We do not collect names, email addresses, or other information you submit through this site.</li>
       <li>We do not use browser storage (localStorage or sessionStorage) to remember you.</li>
       <li>Fonts, styles, and images on most pages are served from this site — not from third-party CDNs.</li>
@@ -43,18 +52,20 @@ const lastUpdated = "2026-07-07";
     <h2>Web analytics</h2>
     <p>
       We use{" "}
-      <a href="https://vercel.com/docs/analytics" target="_blank" rel="noopener noreferrer">
-        Vercel Web Analytics
+      <a href={analyticsUrl} target="_blank" rel="noopener noreferrer">
+        {analyticsName}
       </a>{" "}
       to understand aggregate traffic — for example which archive pages are most visited and which
       countries visitors come from. It is cookieless, does not use advertising identifiers, and does
       not build cross-site profiles. We do not use Google Analytics or other ad-tech trackers.
     </p>
     <p>
-      Analytics requests are served from this site on Vercel (or from Vercel’s analytics script host
-      during local development). See{" "}
-      <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
-        Vercel’s privacy policy
+      {cloudflare
+        ? "Cloudflare serves the analytics script and receives measurement requests."
+        : "Analytics requests are served from this site on Vercel or from Vercel’s analytics script host during local development."}
+      {" "}See{" "}
+      <a href={privacyUrl} target="_blank" rel="noopener noreferrer">
+        {host}’s privacy policy
       </a>{" "}
       for how they process data as our host.
     </p>
@@ -63,7 +74,7 @@ const lastUpdated = "2026-07-07";
   <section class="card">
     <h2>Hosting and server logs</h2>
     <p>
-      The site is hosted on Vercel. Like most web hosts, Vercel may automatically process standard
+      The site is hosted on {host}. {host} may automatically process standard
       connection data in server logs — for example your IP address, browser type, requested page,
       and timestamp — to deliver the site, prevent abuse, and maintain reliability. Standard server
       logs are separate from the Web Analytics dashboard described above.
@@ -92,7 +103,7 @@ const lastUpdated = "2026-07-07";
       <div>
         <dt>Web analytics</dt>
         <dd>
-          Vercel Web Analytics (see above) loads on every page to record aggregate page views.
+          {analyticsName} records aggregate page views.
         </dd>
       </div>
       <div>
